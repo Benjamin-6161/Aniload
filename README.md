@@ -1,4 +1,4 @@
-# AnimePahe Downloader
+# AnimePahe Downloader(for mobile)
 
 A command-line tool that automates finding and downloading anime episodes from AnimePahe. It handles all the navigation, ads, and popups automatically — you only need to click Download once per episode in a browser at the end.
 
@@ -28,7 +28,7 @@ AnimePahe uses multiple layers of bot protection:
 
 The workflow is split into two stages:
 
-**Stage 1 — `download.py`** (runs in proot):
+**Stage 1 — `download.py`**:
 1. Loads animepahe.pw to get past DDoS-Guard and collect session cookies
 2. Calls the animepahe search API to find the anime and get its ID
 3. Calls the episode release API to get each episode's session ID
@@ -37,7 +37,7 @@ The workflow is split into two stages:
 6. Opens pahe.win to get the kwik.cx URL for each episode
 7. Saves all kwik.cx URLs to `kwik_urls.txt`
 
-**Stage 2 — `open_kwik.sh`** (runs in termux local):
+**Stage 2 — `open_kwik.sh`**(made to run in termux):
 1. Reads each URL from `kwik_urls.txt`
 2. Opens it in browser using `termux-open-url`
 3. Waits for you to click Download in browser
